@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: InventoryService
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
+  datasource:
+    url: jdbc:postgresql://localhost:5437/inventory_db
+    username: admin
+    password: admin
+    driver-class-name: org.postgresql.Driver
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+
+      topic-name-created-inventory: "inventory_created_event"
+      topic-name-fail-inventory: "inventory_created_fail_event"
+
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+    consumer:
+      group-id: inventory-service-group
+      auto-offset-reset: latest
+      enable-auto-commit: false
+
+#eureka:
+#  client:
+#    serviceUrl:
+#      defaultZone: http://localhost:9999/eureka
+
+
+server:
+  port: 8980
